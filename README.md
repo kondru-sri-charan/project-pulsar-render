@@ -84,9 +84,9 @@ This is the primary pipeline for an event, from its birth to its persistence in 
 INSTRUCTION:
 1. Upload your "Write Path Sequence Diagram" to `.github/images/` (e.g., `sequence-write-path.png`).
 2. Replace this comment with the Markdown tag:
-![Write Path Sequence Diagram](.github/images/sequence-write-path.png)
--->
 
+-->
+![Write Path Sequence Diagram](/sequence-write-path.png)
 ### ⬅️ The Read Path: Data Retrieval
 
 This flow is how a client queries the system to get the final, aggregated results.
@@ -97,7 +97,7 @@ INSTRUCTION:
 2. Replace this comment with the Markdown tag:
 ![Read Path Sequence Diagram](.github/images/sequence-read-path.png)
 -->
-
+![Read Path Sequence Diagram](/sequence-read-path.png)
 ---
 
 ## 🛠️ Technology Stack
