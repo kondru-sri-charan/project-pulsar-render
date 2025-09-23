@@ -19,7 +19,7 @@ INSTRUCTION:
 
 -->
 <p align="center">
-  <img src="/architecture-flow.png" alt="Project Pulsar System Architecture"/>
+  <img src="/architectureflow.png" alt="Project Pulsar System Architecture"/>
 </p>
 ## 📋 Table of Contents
 
