@@ -190,8 +190,9 @@ This repository contains credentials files (`*.json`, `*.xlsx`) for demonstratio
 INSTRUCTION:
 1. Upload your "Class Diagram" to `.github/images/` (e.g., `class-diagram.png`).
 2. Replace this comment with the Markdown tag:
-![Application Class Diagram](.github/images/class-diagram.png)
+
 -->
+![Application Class Diagram](/class-diagram.png)
 </details>
 
 <details>
@@ -201,8 +202,9 @@ INSTRUCTION:
 INSTRUCTION:
 1. Upload your "Data Model / ER Diagram" to `.github/images/` (e.g., `er-diagram.png`).
 2. Replace this comment with the Markdown tag:
-![Data Model Diagram](.github/images/er-diagram.png)
+
 -->
+![Data Model Diagram](/er-diagram.png)
 </details>
 
 <details>
@@ -212,8 +214,9 @@ INSTRUCTION:
 INSTRUCTION:
 1. Upload your "Production Deployment Diagram" to `.github/images/` (e.g., `deployment-diagram.png`).
 2. Replace this comment with the Markdown tag:
-![Production Deployment Diagram](.github/images/deployment-diagram.png)
+
 -->
+![Production Deployment Diagram](/deployment-diagram.png)
 </details>
 
 ---
