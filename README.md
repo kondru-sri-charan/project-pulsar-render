@@ -16,11 +16,11 @@ INSTRUCTION:
 1. Create a folder named `.github/images/` in your project's root directory.
 2. Upload your main "System Architecture Diagram" image to this folder (e.g., `architecture-flow.png`).
 3. Replace this entire comment block with the following Markdown tag, which will center the main diagram.
-<p align="center">
-  <img src=".github/images/architecture-flow.png" alt="Project Pulsar System Architecture"/>
-</p>
--->
 
+-->
+<p align="center">
+  <img src="/architecture-flow.png" alt="Project Pulsar System Architecture"/>
+</p>
 ## 📋 Table of Contents
 
 - [What is Project Pulsar?](#-what-is-project-pulsar)
