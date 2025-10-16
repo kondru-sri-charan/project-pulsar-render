@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Pulsar - Event-Driven Architecture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- REMOVED: <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+        .flow-line {
+            position: relative;
+            border-left: 2px dashed #94D2BD;
+        }
+        .flow-line::after {
+            content: '▼';
+            position: absolute;
+            left: -11px;
+            bottom: -5px;
+            color: #0A9396;
+            font-size: 1.2rem;
+        }
+        .flow-line-h {
+            position: relative;
+            border-bottom: 2px dashed #94D2BD;
+        }
+         .flow-line-h::after {
+            content: '►';
+            position: absolute;
+            right: -10px;
+            bottom: -11px;
+            color: #0A9396;
+            font-size: 1.2rem;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <main class="container mx-auto p-4 md:p-8">
+        <header class="text-center my-8 md:my-12">
+            <h1 class="text-4xl md:text-6xl font-black text-[#005F73]">Project Pulsar</h1>
+            <p class="mt-2 text-lg md:text-xl text-[#0A9396] font-medium">An Interactive Look at Event-Driven Architecture with Spring Boot & GCP</p>
+        </header>
+
+        <section id="overview" class="mb-12 md:mb-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="md:col-span-2 bg-white rounded-2xl shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-[#005F73] mb-4">Core Objective</h2>
+                    <p class="text-lg text-gray-600">
+                        To build and simulate a fully event-driven system for tracking and analyzing product views in real-time, leveraging the power of Spring Boot and the flexibility of Google Cloud emulators for cost-free local development.
+                    </p>
+                </div>
+                <div class="bg-[#005F73] text-white rounded-2xl shadow-lg p-8 flex flex-col justify-center text-center">
+                     <h3 class="text-xl font-bold mb-3 text-[#E9D8A6]">Developer / Architect</h3>
+                     <p class="text-2xl font-semibold">Sri Charan K</p>
+                </div>
+            </div>
+             <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <span class="text-4xl">⚡️</span>
+                    <h3 class="font-bold mt-2 text-[#005F73]">Event-Driven</h3>
+                    <p class="text-sm text-gray-500">Decoupled producer/consumer flow.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <span class="text-4xl">🏠</span>
+                    <h3 class="font-bold mt-2 text-[#005F73]">Local GCP Emulation</h3>
+                    <p class="text-sm text-gray-500">Full functionality with zero cloud billing.</p>
+                </div>
+                 <div class="bg-white p-6 rounded-xl shadow-md">
+                    <span class="text-4xl">📦</span>
+                    <h3 class="font-bold mt-2 text-[#005F73]">Containerized</h3>
+                    <p class="text-sm text-gray-500">Orchestrated with Docker Compose.</p>
+                </div>
+                 <div class="bg-white p-6 rounded-xl shadow-md">
+                    <span class="text-4xl">📈</span>
+                    <h3 class="font-bold mt-2 text-[#005F73]">Atomic & Scalable</h3>
+                    <p class="text-sm text-gray-500">Reliable data updates with Firestore.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech-stack" class="text-center bg-white rounded-2xl shadow-lg p-8 md:p-12 mb-12 md:mb-16">
+            <h2 class="text-3xl font-bold text-[#005F73] mb-8">Technology Stack</h2>
+            <div class="flex flex-wrap justify-center items-center gap-6 md:gap-8">
+                <div class="bg-gray-100 py-2 px-5 rounded-full text-lg font-semibold text-[#005F73]">Spring Boot</div>
+                <div class="bg-gray-100 py-2 px-5 rounded-full text-lg font-semibold text-[#005F73]">Java 17</div>
+                <div class="bg-gray-100 py-2 px-5 rounded-full text-lg font-semibold text-[#005F73]">Pub/Sub</div>
+                <div class="bg-gray-100 py-2 px-5 rounded-full text-lg font-semibold text-[#005F73]">Firestore</div>
+                <div class="bg-gray-100 py-2 px-5 rounded-full text-lg font-semibold text-[#005F73]">Docker</div>
+                <div class="bg-gray-100 py-2 px-5 rounded-full text-lg font-semibold text-[#005F73]">Maven</div>
+                <div class="bg-gray-100 py-2 px-5 rounded-full text-lg font-semibold text-[#005F73]">Lombok</div>
+            </div>
+        </section>
+
+        <section id="architecture" class="mb-12 md:mb-16">
+            <h2 class="text-3xl font-bold text-[#005F73] text-center mb-8">System Architecture & Data Flow</h2>
+            <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                <div class="flex flex-col md:flex-row md:space-x-4 items-center">
+                    <div class="flex-1 p-4 w-full">
+                        <div class="text-center font-bold text-gray-500 mb-4">EVENT PRODUCER</div>
+                        <div class="bg-[#EE9B00] bg-opacity-30 p-4 rounded-lg text-center shadow h-28 flex flex-col justify-center">
+                            <h3 class="font-bold text-[#BB3E03]">EventProducerService</h3>
+                            <p class="text-sm text-gray-600">Publishes `ProductViewEvent`</p>
+                        </div>
+                    </div>
+                    <div class="w-16 h-full hidden md:flex justify-center items-center">
+                        <div class="w-full h-0 flow-line-h"></div>
+                    </div>
+                    <div class="h-16 w-full flex md:hidden justify-center items-center">
+                        <div class="h-full w-0 flow-line"></div>
+                    </div>
+                    <div class="flex-1 p-4 w-full">
+                        <div class="text-center font-bold text-gray-500 mb-4">EMULATED GCP SERVICES</div>
+                        <div class="space-y-4">
+                            <div class="bg-white p-4 rounded-lg text-center border-2 border-[#0A9396] shadow h-28 flex flex-col justify-center">
+                                <h3 class="font-bold text-[#0A9396]">Pub/Sub Emulator</h3>
+                                <p class="text-sm text-gray-600">Message Broker</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg text-center border-2 border-[#0A9396] shadow h-28 flex flex-col justify-center">
+                                <h3 class="font-bold text-[#0A9396]">Firestore Emulator</h3>
+                                <p class="text-sm text-gray-600">Stores `viewCount`</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-16 h-full hidden md:flex justify-center items-center">
+                        <div class="w-full h-0 flow-line-h"></div>
+                    </div>
+                    <div class="h-16 w-full flex md:hidden justify-center items-center">
+                        <div class="h-full w-0 flow-line"></div>
+                    </div>
+                    <div class="flex-1 p-4 w-full">
+                        <div class="text-center font-bold text-gray-500 mb-4">CONSUMERS & API</div>
+                        <div class="space-y-4">
+                            <div class="bg-[#E9D8A6] bg-opacity-40 p-4 rounded-lg text-center shadow h-28 flex flex-col justify-center">
+                                <h3 class="font-bold text-[#CA6702]">LocalEventProcessor</h3>
+                                <p class="text-sm text-gray-600">Updates Firestore</p>
+                            </div>
+                            <div class="bg-[#94D2BD] bg-opacity-30 p-4 rounded-lg text-center shadow h-28 flex flex-col justify-center">
+                                <h3 class="font-bold text-[#005F73]">TrendingProductsController</h3>
+                                <p class="text-sm text-gray-600">Reads from Firestore</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <div class="text-center mt-6 text-gray-500 font-semibold">
+                    All orchestrated by <span class="text-[#0A9396] font-bold">Docker Compose</span> and configured by <span class="text-[#0A9396] font-bold">GcpConfig.java</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="demo" class="mb-12 md:mb-16">
+            <h2 class="text-3xl font-bold text-[#005F73] text-center mb-8">Real-Time Trending Products</h2>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+                <div class="md:col-span-3 bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                     <h3 class="text-xl font-bold text-[#005F73] mb-4">Live Demo Output</h3>
+                     <p class="text-gray-600 mb-4">The `/api/trending` endpoint queries Firestore and returns the top products by view count. The chart below visualizes a sample response, which updates in real-time as the producer emits events.</p>
+                    <div class="chart-container h-64 md:h-80 max-w-2xl">
+                        <canvas id="trendingProductsChart"></canvas>
+                    </div>
+                </div>
+                <div class="md:col-span-2 bg-[#005F73] text-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h3 class="text-xl font-bold text-[#E9D8A6] mb-4">Sample JSON Response</h3>
+                    <pre class="bg-black bg-opacity-20 rounded-lg p-4 text-sm whitespace-pre-wrap"><code class="language-json">[
+  {"productId": "product-12", "viewCount": 87},
+  {"productId": "product-45", "viewCount": 75},
+  {"productId": "product-88", "viewCount": 66},
+  ...
+]</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="advantages-learnings" class="mb-12 md:mb-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-[#005F73] mb-4">Advantages</h2>
+                    <ul class="space-y-3">
+                        <li class="flex items-start"><span class="text-[#0A9396] mr-3 text-xl">✅</span><span class="text-gray-700"><strong>Zero GCP Cost:</strong> Full system simulation with local emulators.</span></li>
+                        <li class="flex items-start"><span class="text-[#0A9396] mr-3 text-xl">✅</span><span class="text-gray-700"><strong>Clean Separation of Concerns:</strong> Decoupled logic via Spring Beans.</span></li>
+                        <li class="flex items-start"><span class="text-[#0A9396] mr-3 text-xl">✅</span><span class="text-gray-700"><strong>Fault-Tolerant:</strong> Pub/Sub ensures reliable message delivery.</span></li>
+                        <li class="flex items-start"><span class="text-[#0A9396] mr-3 text-xl">✅</span><span class="text-gray-700"><strong>Scalable & Atomic Updates:</strong> Firestore's `increment` is thread-safe and scalable.</span></li>
+                    </ul>
+                </div>
+                 <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-[#005F73] mb-4">Key Learnings</h2>
+                     <ul class="space-y-3">
+                        <li class="flex items-start"><span class="text-[#0A9396] mr-3 text-xl">💡</span><span class="text-gray-700"><strong>Event-Driven Design:</strong> Practical experience in designing decoupled systems.</span></li>
+                        <li class="flex items-start"><span class="text-[#0A9396] mr-3 text-xl">💡</span><span class="text-gray-700"><strong>Pub/Sub Lifecycle:</strong> Understanding of Ack/Nack message handling.</span></li>
+                        <li class="flex items-start"><span class="text-[#0A9396] mr-3 text-xl">💡</span><span class="text-gray-700"><strong>Integration Testing:</strong> Using Docker and emulators for robust testing.</span></li>
+                        <li class="flex items-start"><span class="text-[#0A9396] mr-3 text-xl">💡</span><span class="text-gray-700"><strong>Build Optimization:</strong> Creating efficient images with multi-stage Dockerfiles.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+         <section id="next-steps" class="text-center bg-white rounded-2xl shadow-lg p-8 md:p-12">
+            <h2 class="text-3xl font-bold text-[#005F73] mb-8">Next Steps & Future Extensions</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="border-t-4 border-[#EE9B00] pt-4">
+                    <h3 class="font-bold text-lg text-[#005F73]">Cloud Deployment</h3>
+                    <p class="text-gray-600 mt-1">Integrate with Cloud Run or Kubernetes for scalable deployment.</p>
+                </div>
+                <div class="border-t-4 border-[#CA6702] pt-4">
+                    <h3 class="font-bold text-lg text-[#005F73]">Add Caching</h3>
+                    <p class="text-gray-600 mt-1">Implement a Redis cache layer for frequent trending lookups.</p>
+                </div>
+                <div class="border-t-4 border-[#BB3E03] pt-4">
+                    <h3 class="font-bold text-lg text-[#005F73]">Expand Schema</h3>
+                    <p class="text-gray-600 mt-1">Add categories and timestamps to the Firestore data model.</p>
+                </div>
+                 <div class="border-t-4 border-[#AE2012] pt-4">
+                    <h3 class="font-bold text-lg text-[#005F73]">Add Monitoring</h3>
+                    <p class="text-gray-600 mt-1">Implement Prometheus and Grafana for system monitoring.</p>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="text-center mt-12 md:mt-16 py-8 border-t">
+            <p class="text-lg font-semibold text-[#005F73]">Project Pulsar by Sri Charan K</p>
+            <p class="text-gray-500">Contact: <a href="mailto:sricharankondru2002@gmail.com" class="text-[#0A9396] hover:underline">sricharankondru2002@gmail.com</a></p>
+        </footer>
+
+    </main>
+    
+    <!-- MOVED: The Chart.js library must be loaded before the custom script that uses the 'Chart' object. -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const wrapLabel = (label, maxLength) => {
+                if (typeof label !== 'string' || label.length <= maxLength) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > maxLength) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            };
+
+            const trendingProductsCtx = document.getElementById('trendingProductsChart').getContext('2d');
+            const trendingProductsData = {
+                labels: ['product-12', 'product-45', 'product-88', 'product-3', 'product-99', 'product-27'],
+                datasets: [{
+                    label: 'View Count',
+                    data: [87, 75, 66, 59, 52, 43],
+                    backgroundColor: [
+                        '#0A9396',
+                        '#94D2BD',
+                        '#E9D8A6',
+                        '#EE9B00',
+                        '#CA6702',
+                        '#BB3E03'
+                    ],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 2
+                }]
+            };
+
+            new Chart(trendingProductsCtx, {
+                type: 'bar',
+                data: trendingProductsData,
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                      return label.join(' ');
+                                    } else {
+                                      return label;
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: {
+                                display: false
+                            },
+                             ticks: {
+                                font: {
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        y: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                font: {
+                                    size: 14,
+                                    weight: '600'
+                                },
+                                color: '#005F73'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
